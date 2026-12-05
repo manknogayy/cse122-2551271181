@@ -1,0 +1,194 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #f3f6fa;
+  color: #222222;
+  padding: 24px 16px;
+}
+
+.portal-wrapper {
+  width: 100%;
+  max-width: 1040px;
+  margin: 0 auto;
+  background-color: #ffffff;
+  border: 1px solid #d9e2ec;
+  border-radius: 8px;
+  box-shadow: 0 8px 24px rgba(15, 45, 82, 0.08);
+  overflow: hidden;
+}
+
+.portal-header {
+  background: linear-gradient(135deg, #1668C1 0%, #0d4b94 100%);
+  color: #ffffff;
+  text-align: center;
+  padding: 20px 24px;
+}
+
+.portal-header h1 {
+  font-size: 1.8rem;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+}
+
+.portal-layout {
+  display: grid;
+  grid-template-columns: 210px 1fr;
+  gap: 24px;
+  padding: 24px;
+  align-items: start;
+}
+
+.sidebar {
+  position: sticky;
+  top: 20px;
+  background-color: #f0f6fc;
+  border: 1px solid #cfe0f5;
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.sidebar-title {
+  background-color: #1668C1;
+  color: #ffffff;
+  font-size: 1rem;
+  font-weight: 700;
+  padding: 10px 14px;
+}
+
+.sidebar-menu {
+  list-style: none;
+}
+
+.sidebar-menu li {
+  border-bottom: 1px solid #d9e6f5;
+}
+
+.sidebar-menu li:last-child {
+  border-bottom: none;
+}
+
+.sidebar-menu a {
+  display: block;
+  padding: 10px 14px;
+  color: #124d8f;
+  text-decoration: none;
+  font-size: 0.94rem;
+  font-weight: 600;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.sidebar-menu a:hover {
+  background-color: #dceafb;
+  color: #0a3466;
+}
+
+.category-section {
+  margin-bottom: 28px;
+  scroll-margin-top: 20px;
+}
+
+.category-section:last-child {
+  margin-bottom: 0;
+}
+
+.category-bar {
+  background-color: #1668C1;
+  color: #ffffff;
+  font-size: 1.1rem;
+  font-weight: 700;
+  padding: 9px 14px;
+  border-radius: 4px;
+  margin-bottom: 14px;
+}
+
+.article-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.article-card {
+  display: grid;
+  grid-template-columns: 1fr 140px;
+  gap: 16px;
+  align-items: start;
+  padding-bottom: 14px;
+  border-bottom: 1px dashed #d5e0ec;
+}
+
+.article-card:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.article-card--text {
+  grid-template-columns: 1fr;
+}
+
+.article-title {
+  color: #1668C1;
+  font-size: 1.02rem;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+.article-body p {
+  font-size: 0.94rem;
+  line-height: 1.6;
+  text-align: justify;
+  color: #333333;
+}
+
+.article-thumb {
+  width: 140px;
+  height: 98px;
+  object-fit: cover;
+  border-radius: 4px;
+  border: 1px solid #d0dce8;
+  display: block;
+}
+
+.back-top {
+  text-align: right;
+  margin-top: 10px;
+}
+
+.back-top a {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: #1668C1;
+  text-decoration: none;
+}
+
+.back-top a:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 720px) {
+  .portal-layout {
+    grid-template-columns: 1fr;
+    padding: 16px;
+  }
+
+  .sidebar {
+    position: static;
+  }
+
+  .article-card {
+    grid-template-columns: 1fr;
+  }
+
+  .article-thumb {
+    width: 100%;
+    height: 180px;
+  }
+}
