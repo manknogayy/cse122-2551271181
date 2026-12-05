@@ -1,0 +1,96 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Times New Roman", Times, serif;
+  background-color: #ffffff;
+  color: #222222;
+  padding: 32px 16px;
+}
+
+.company-page {
+  width: 100%;
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+.company-title {
+  color: #C2185B;
+  text-align: center;
+  font-size: 1.9rem;
+  font-weight: 700;
+  margin-bottom: 24px;
+}
+
+.company-layout {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  gap: 24px;
+  align-items: start;
+}
+
+.flower-col {
+  text-align: center;
+}
+
+.rose-img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+  margin: 0 auto;
+}
+
+.info-section {
+  margin-bottom: 20px;
+}
+
+.section-heading {
+  display: inline-block;
+  background-color: #FFC0CB;
+  color: #222222;
+  font-size: 1.05rem;
+  font-weight: 700;
+  padding: 4px 12px;
+  margin-bottom: 12px;
+}
+
+.list-square,
+.list-circle {
+  padding-left: 24px;
+  line-height: 1.8;
+  font-size: 1.02rem;
+}
+
+.list-square {
+  list-style: square;
+}
+
+.list-circle {
+  list-style: circle;
+}
+
+.copyright {
+  text-align: center;
+  margin-top: 16px;
+  font-size: 0.98rem;
+}
+
+.copyright a {
+  color: #3f51b5;
+  text-decoration: underline;
+  background-color: #f3e5f5;
+  padding: 2px 6px;
+}
+
+@media (max-width: 600px) {
+  .company-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .rose-img {
+    max-width: 180px;
+  }
+}
