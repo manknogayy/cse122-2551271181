@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Phòng thí nghiệm hiệu ứng ảnh với CSS3 & SVG Filter</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <main class="phong-thi-nghiem">
+    <section class="khung-anh">
+      <img
+        id="anh-mau"
+        class="hieu-ung-gray"
+        src="images/hoahong.gif"
+        alt="Hoa hồng"
+      />
+      <p class="chu-nghe-thuat">Special For You</p>
+    </section>
+
+    <nav class="thanh-nut" id="thanh-nut" aria-label="13 hiệu ứng ảnh">
+      <button type="button" class="nut active" data-effect="gray">Gray</button>
+      <button type="button" class="nut" data-effect="xray">Xray</button>
+      <button type="button" class="nut" data-effect="invert">Invert</button>
+      <button type="button" class="nut" data-effect="fliph">FlipH</button>
+      <button type="button" class="nut" data-effect="flipv">FlipV</button>
+      <button type="button" class="nut" data-effect="glow">Glow</button>
+      <button type="button" class="nut" data-effect="shadow">Shadow</button>
+      <button type="button" class="nut" data-effect="bold-shadow">Bold Shadow</button>
+      <button type="button" class="nut" data-effect="drop-shadow">DropShadow</button>
+      <button type="button" class="nut" data-effect="blur">Blur</button>
+      <button type="button" class="nut" data-effect="wave">Wave</button>
+      <button type="button" class="nut" data-effect="mask">Mask</button>
+      <button type="button" class="nut" data-effect="alpha">Alpha</button>
+    </nav>
+  </main>
+
+  <svg class="bo-loc-svg" aria-hidden="true">
+    <defs>
+      <filter id="song">
+        <feTurbulence
+          type="turbulence"
+          baseFrequency="0.02 0.08"
+          numOctaves="2"
+          result="nhieu"
+        />
+        <feDisplacementMap
+          in="SourceGraphic"
+          in2="nhieu"
+          scale="14"
+          xChannelSelector="R"
+          yChannelSelector="G"
+        />
+      </filter>
+    </defs>
+  </svg>
+
+  <script>
+    const anhMau = document.getElementById("anh-mau");
+    const thanhNut = document.getElementById("thanh-nut");
+    const danhSachNut = thanhNut.querySelectorAll(".nut");
+
+    thanhNut.addEventListener("click", function (event) {
+      const nut = event.target.closest(".nut");
+      if (!nut) {
+        return;
+      }
+
+      danhSachNut.forEach((btn) => btn.classList.remove("active"));
+      nut.classList.add("active");
+
+      const hieuUng = nut.dataset.effect;
+      anhMau.className = `hieu-ung-${hieuUng}`;
+    });
+  </script>
+</body>
+</html>
