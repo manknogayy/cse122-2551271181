@@ -1,0 +1,177 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #f4f6fb;
+  color: #1e293b;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 36px 20px;
+}
+
+.trang-bang-gia {
+  width: 100%;
+  max-width: 960px;
+  margin: 0 auto;
+}
+
+.tieu-de-trang {
+  text-align: center;
+  margin-bottom: 34px;
+}
+
+.tieu-de-trang h1 {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: #0f172a;
+  margin-bottom: 6px;
+}
+
+.tieu-de-trang p {
+  font-size: 0.92rem;
+  color: #64748b;
+}
+
+.luoi-goi {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  align-items: center;
+}
+
+.goi {
+  background-color: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  padding: 26px 22px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.05);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.goi:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 28px rgba(15, 23, 42, 0.09);
+}
+
+.nhan-goi {
+  display: inline-block;
+  background-color: #eef2ff;
+  color: #4f46e5;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  padding: 4px 12px;
+  border-radius: 999px;
+  margin-bottom: 12px;
+}
+
+.ten-goi {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #0f172a;
+  margin-bottom: 10px;
+}
+
+.gia {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 3px;
+  margin-bottom: 20px;
+}
+
+.so-tien {
+  font-size: 2rem;
+  font-weight: 800;
+  color: #0f172a;
+  line-height: 1;
+}
+
+.don-vi {
+  font-size: 0.85rem;
+  color: #64748b;
+}
+
+.danh-sach-quyen-loi {
+  list-style: none;
+  width: 100%;
+  margin-bottom: 24px;
+}
+
+.danh-sach-quyen-loi li {
+  font-size: 0.9rem;
+  color: #475569;
+  padding: 7px 0;
+  border-bottom: 1px solid #f1f5f9;
+}
+
+.danh-sach-quyen-loi li:last-child {
+  border-bottom: none;
+}
+
+.nut-goi {
+  display: block;
+  width: 100%;
+  padding: 10px 16px;
+  border-radius: 8px;
+  background-color: #f1f5f9;
+  color: #1e293b;
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.nut-goi:hover {
+  background-color: #e2e8f0;
+}
+
+.goi.hot {
+  border: 2px solid #4f46e5;
+  transform: translateY(-10px);
+  box-shadow: 0 16px 36px rgba(79, 70, 229, 0.22);
+  padding-top: 32px;
+  padding-bottom: 32px;
+}
+
+.goi.hot:hover {
+  transform: translateY(-14px);
+  box-shadow: 0 20px 42px rgba(79, 70, 229, 0.28);
+}
+
+.goi.hot .nhan-goi {
+  background-color: #e0e7ff;
+  color: #4338ca;
+}
+
+.goi.hot .nut-goi {
+  background-color: #4f46e5;
+  color: #ffffff;
+}
+
+.goi.hot .nut-goi:hover {
+  background-color: #4338ca;
+}
+
+@media (max-width: 820px) {
+  .luoi-goi {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .goi.hot,
+  .goi.hot:hover {
+    transform: none;
+  }
+}
