@@ -1,106 +1,130 @@
+/* ===== Bài 18: Trang bài viết kèm danh sách ===== */
+:root {
+    --cam: #E65100;
+    --xanh: #2E7D32;
+    --nen-khoi: #f4fbf4;
+}
+
 * {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
+    box-sizing: border-box;
 }
 
 body {
-  font-family: "Times New Roman", Times, serif;
-  background-color: #fffdf9;
-  color: #1f2937;
-  line-height: 1.7;
-  padding: 32px 20px;
+    margin: 0;
+    background: #fffdf7;
+    color: #222;
+    font-family: "Times New Roman", Times, serif;
 }
 
-.bai-viet {
-  width: 100%;
-  max-width: 860px;
-  margin: 0 auto;
+.trang {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 28px 24px 40px;
 }
 
-h1 {
-  color: #E65100;
-  font-size: 30px;
-  font-weight: 700;
-  line-height: 1.25;
-  margin-bottom: 18px;
+/* ===== Tiêu đề bài viết ===== */
+.bai-viet h1 {
+    margin: 0;
+    color: var(--cam);
+    font-size: 44px;
+    line-height: 1.1;
 }
 
-h1 span {
-  display: block;
-  font-size: 0.6em;
-  font-weight: 400;
-  margin-top: 2px;
+.phu-de {
+    margin: 4px 0 16px;
+    color: var(--cam);
+    font-size: 22px;
 }
 
-.cot-bai {
-  display: grid;
-  grid-template-columns: 2fr 1fr;
-  gap: 24px;
-  align-items: start;
-  margin-bottom: 28px;
+/* ===== Ảnh hoa nổi bên phải ===== */
+.anh-hoa {
+    float: right;
+    width: 220px;
+    margin: 4px 0 16px 28px;
+    text-align: center;
 }
 
-.cot-bai p {
-  font-size: 1rem;
-  text-align: justify;
-  margin-bottom: 14px;
+.anh-hoa img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 10px;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15);
 }
 
-.cot-bai p:last-child {
-  margin-bottom: 0;
+.anh-hoa figcaption {
+    margin-top: 6px;
+    color: #666;
+    font-size: 14px;
+    font-style: italic;
 }
 
-.cot-bai p:first-of-type::first-letter {
-  color: #E65100;
-  font-size: 3rem;
-  font-weight: 700;
-  float: left;
-  line-height: 0.85;
-  margin-right: 8px;
-  padding-top: 4px;
+/* ===== Đoạn văn ===== */
+.bai-viet p:not(.phu-de) {
+    margin: 0 0 14px;
+    font-size: 18px;
+    line-height: 1.8;
+    text-align: justify;
 }
 
-.anh-minh-hoa img {
-  width: 100%;
-  height: auto;
-  display: block;
-  border-radius: 8px;
-  object-fit: cover;
+/* Chữ cái đầu đoạn mở đầu: drop cap màu cam */
+.mo-dau::first-letter {
+    float: left;
+    margin: 6px 10px 0 0;
+    color: var(--cam);
+    font-size: 64px;
+    font-weight: bold;
+    line-height: 0.85;
 }
 
+/* ===== Khối "Hương vị miền Nam" ===== */
 .huong-vi {
-  border: 2px solid #2E7D32;
-  background-color: #f4fbf4;
-  border-radius: 8px;
-  padding: 18px 24px;
+    clear: both;
+    margin-top: 28px;
+    padding: 18px 28px;
+    background: var(--nen-khoi);
+    border: 2px solid var(--xanh);
+    border-radius: 8px;
 }
 
 .huong-vi h2 {
-  color: #2E7D32;
-  font-style: italic;
-  font-size: 1.1rem;
-  font-weight: 700;
-  margin-bottom: 10px;
+    margin: 0 0 10px;
+    color: var(--xanh);
+    font-size: 22px;
+    font-style: italic;
 }
 
+/* Danh sách chia 2 cột */
 .huong-vi ul {
-  columns: 2;
-  column-gap: 32px;
-  padding-left: 20px;
+    columns: 2;
+    column-gap: 40px;
+    margin: 0;
+    padding-left: 24px;
+    list-style-image: url("../images/icon_list_c.gif");
 }
 
 .huong-vi li {
-  margin-bottom: 6px;
-  break-inside: avoid;
+    break-inside: avoid;
+    padding: 4px 0;
+    font-size: 18px;
 }
 
-@media (max-width: 680px) {
-  .cot-bai {
-    grid-template-columns: 1fr;
-  }
+/* ===== Điện thoại: ảnh xuống giữa, danh sách 1 cột ===== */
+@media (max-width: 600px) {
+    .bai-viet h1 {
+        font-size: 34px;
+    }
 
-  .huong-vi ul {
-    columns: 1;
-  }
+    .anh-hoa {
+        float: none;
+        margin: 0 auto 16px;
+    }
+
+    .huong-vi {
+        padding: 16px;
+    }
+
+    .huong-vi ul {
+        columns: 1;
+    }
 }

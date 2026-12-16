@@ -1,38 +1,46 @@
-const h1 = document.getElementById("h1");
-const h2 = document.getElementById("h2");
-const m1 = document.getElementById("m1");
-const m2 = document.getElementById("m2");
-const s1 = document.getElementById("s1");
-const s2 = document.getElementById("s2");
-const loiChao = document.getElementById("loi-chao");
+// ===== Bài 13: Đồng hồ số =====
 
-function anhSo(chuSo) {
-  return `images/0${chuSo}.gif`;
+// Đổi một số (0–59) thành 2 ảnh: hàng chục và hàng đơn vị
+function hienSo(so, idChuc, idDonVi) {
+    const chuc = Math.floor(so / 10);
+    const donVi = so % 10;
+    document.getElementById(idChuc).src = "images/0" + chuc + ".gif";
+    document.getElementById(idDonVi).src = "images/0" + donVi + ".gif";
 }
 
-function capNhat() {
-  const hienTai = new Date();
-  const gio = hienTai.getHours();
-  const phut = hienTai.getMinutes();
-  const giay = hienTai.getSeconds();
-
-  h1.src = anhSo(Math.floor(gio / 10));
-  h2.src = anhSo(gio % 10);
-
-  m1.src = anhSo(Math.floor(phut / 10));
-  m2.src = anhSo(phut % 10);
-
-  s1.src = anhSo(Math.floor(giay / 10));
-  s2.src = anhSo(giay % 10);
-
-  if (gio < 12) {
-    loiChao.textContent = "Chào buổi sáng";
-  } else if (gio < 18) {
-    loiChao.textContent = "Chào buổi chiều";
-  } else {
-    loiChao.textContent = "Chào buổi tối";
-  }
+// Lời chào theo giờ hệ thống
+function layLoiChao(gio) {
+    if (gio < 12) {
+        return "Chào buổi sáng";
+    }
+    if (gio < 18) {
+        return "Chào buổi chiều";
+    }
+    return "Chào buổi tối";
 }
 
-capNhat();
-setInterval(capNhat, 1000);
+// Thêm số 0 phía trước cho đủ 2 chữ số (dùng cho nhãn đọc màn hình)
+function haiChuSo(so) {
+    return String(so).padStart(2, "0");
+}
+
+function capNhatDongHo() {
+    const bayGio = new Date();
+    const gio = bayGio.getHours();
+    const phut = bayGio.getMinutes();
+    const giay = bayGio.getSeconds();
+
+    hienSo(gio, "gio-chuc", "gio-donvi");
+    hienSo(phut, "phut-chuc", "phut-donvi");
+    hienSo(giay, "giay-chuc", "giay-donvi");
+
+    document.getElementById("dong-ho").setAttribute(
+        "aria-label",
+        "Bây giờ là " + haiChuSo(gio) + ":" + haiChuSo(phut) + ":" + haiChuSo(giay)
+    );
+    document.getElementById("loi-chao").textContent = layLoiChao(gio);
+}
+
+// Chạy ngay khi mở trang, sau đó cập nhật mỗi giây
+capNhatDongHo();
+setInterval(capNhatDongHo, 1000);

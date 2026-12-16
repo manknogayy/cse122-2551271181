@@ -1,152 +1,177 @@
+/* ===== Bài 20: Hiệu ứng ảnh với CSS Filter ===== */
+:root {
+    --nen-trang: #12171b;
+    --nen-khung: #1c2226;
+    --nen-nut: #232b30;
+    --nut-chon: #0d6efd;
+    --chu: #e5e7eb;
+}
+
 * {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
+    box-sizing: border-box;
 }
 
 body {
-  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
-  background-color: #0b0e11;
-  color: #e5e7eb;
-  min-height: 100vh;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  padding: 28px 16px;
+    margin: 0;
+    min-height: 100vh;
+    background: var(--nen-trang);
+    color: var(--chu);
+    font-family: Arial, Helvetica, sans-serif;
 }
 
-.phong-thi-nghiem {
-  width: 100%;
-  max-width: 680px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 22px;
+.an-di {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
 }
 
+.trang {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 36px 16px;
+    text-align: center;
+}
+
+/* ===== Khung ảnh ===== */
 .khung-anh {
-  width: 100%;
-  max-width: 440px;
-  background-color: #1c2226;
-  border-radius: 12px;
-  padding: 24px 28px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 14px;
-  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+    width: 520px;
+    max-width: 100%;
+    margin: 0 auto 28px;
+    padding: 28px 24px;
+    background: var(--nen-khung);
+    border-radius: 12px;
 }
 
-#anh-mau {
-  max-width: 100%;
-  max-height: 240px;
-  height: auto;
-  display: block;
-  border-radius: 8px;
-  transition: filter 0.35s ease, transform 0.35s ease, opacity 0.35s ease;
+.anh-hoa {
+    display: block;
+    width: 240px;
+    max-width: 100%;
+    height: auto;
+    margin: 0 auto 18px;
+    transition: filter 0.4s, transform 0.4s, opacity 0.4s;
 }
 
-.chu-nghe-thuat {
-  font-size: 1.55rem;
-  font-style: italic;
-  font-weight: 700;
-  letter-spacing: 0.5px;
-  background: linear-gradient(90deg, #fde68a 0%, #f59e0b 50%, #b45309 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+/* Dòng chữ gradient vàng gold, in nghiêng */
+.dong-chu {
+    display: inline-block;
+    font-size: 34px;
+    font-style: italic;
+    background: linear-gradient(90deg, #b8860b, #ffd700, #daa520);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
 }
 
+/* ===== Thanh nút ===== */
 .thanh-nut {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 8px;
-  max-width: 640px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
 }
 
-.nut {
-  background-color: #1e252b;
-  color: #e5e7eb;
-  border: 1px solid #2d3740;
-  border-radius: 6px;
-  padding: 8px 14px;
-  font-family: inherit;
-  font-size: 0.85rem;
-  font-weight: 500;
-  cursor: pointer;
-  transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.1s ease;
+.thanh-nut button {
+    padding: 9px 16px;
+    border: 1px solid #3a454d;
+    border-radius: 6px;
+    background: var(--nen-nut);
+    color: var(--chu);
+    font-size: 15px;
+    cursor: pointer;
+    transition: background-color 0.2s;
 }
 
-.nut:hover {
-  background-color: #2a343d;
+.thanh-nut button:hover {
+    background: #2e393f;
 }
 
-.nut:active {
-  transform: scale(0.96);
+.thanh-nut button:focus-visible {
+    outline: 2px solid #ffd700;
+    outline-offset: 2px;
 }
 
-.nut.active {
-  background-color: #0d6efd;
-  border-color: #0d6efd;
-  color: #ffffff;
+/* Nút đang chọn được tô nổi bật */
+.thanh-nut button[aria-pressed="true"] {
+    background: var(--nut-chon);
+    border-color: var(--nut-chon);
+    color: #FFFFFF;
 }
 
-.hieu-ung-gray {
-  filter: grayscale(1);
+.ghi-chu {
+    margin-top: 22px;
+    color: #9ca3af;
+    font-size: 14px;
 }
 
-.hieu-ung-xray {
-  filter: grayscale(1) invert(1);
+.ghi-chu code {
+    color: #ffd700;
 }
 
-.hieu-ung-invert {
-  filter: invert(1);
+/* ===== 13 hiệu ứng (lớp hu-*) ===== */
+.hu-gray {
+    filter: grayscale(1);
 }
 
-.hieu-ung-fliph {
-  transform: scaleX(-1);
+.hu-xray {
+    filter: grayscale(1) invert(1);
 }
 
-.hieu-ung-flipv {
-  transform: scaleY(-1);
+.hu-invert {
+    filter: invert(1);
 }
 
-.hieu-ung-glow {
-  filter: drop-shadow(0 0 12px #fbbf24) drop-shadow(0 0 24px #f59e0b);
+.hu-fliph {
+    transform: scaleX(-1);
 }
 
-.hieu-ung-shadow {
-  filter: drop-shadow(6px 6px 8px rgba(0, 0, 0, 0.9));
+.hu-flipv {
+    transform: scaleY(-1);
 }
 
-.hieu-ung-bold-shadow {
-  filter: drop-shadow(10px 10px 0 rgba(0, 0, 0, 0.95));
+.hu-glow {
+    filter: drop-shadow(0 0 8px #ffd700) drop-shadow(0 0 18px #ff9800);
 }
 
-.hieu-ung-drop-shadow {
-  filter: drop-shadow(8px 8px 6px rgba(13, 110, 253, 0.75));
+.hu-shadow {
+    filter: drop-shadow(6px 6px 3px rgba(255, 255, 255, 0.45));
 }
 
-.hieu-ung-blur {
-  filter: blur(4px);
+.hu-bold-shadow {
+    filter: drop-shadow(12px 12px 0 #6b7280);
 }
 
-.hieu-ung-wave {
-  filter: url(#song);
+.hu-dropshadow {
+    filter: drop-shadow(10px 14px 10px rgba(13, 110, 253, 0.8));
 }
 
-.hieu-ung-mask {
-  filter: sepia(1) saturate(5) hue-rotate(190deg) contrast(1.2);
+.hu-blur {
+    filter: blur(3px);
 }
 
-.hieu-ung-alpha {
-  filter: opacity(0.35);
+.hu-wave {
+    filter: url("#loc-gon-song");
 }
 
-.bo-loc-svg {
-  position: absolute;
-  width: 0;
-  height: 0;
-  pointer-events: none;
+/* Mask: chỉ giữ phần giữa ảnh, mờ dần ra mép */
+.hu-mask {
+    -webkit-mask-image: radial-gradient(circle, #000 45%, transparent 70%);
+    mask-image: radial-gradient(circle, #000 45%, transparent 70%);
+}
+
+.hu-alpha {
+    filter: opacity(0.4);
+}
+
+@media (max-width: 480px) {
+    .dong-chu {
+        font-size: 26px;
+    }
+
+    .thanh-nut button {
+        padding: 8px 12px;
+        font-size: 14px;
+    }
 }

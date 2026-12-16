@@ -1,69 +1,88 @@
+/* ===== Bài 13: Đồng hồ số ===== */
+:root {
+    --nen-dong-ho: #000000;
+    --do: #c62828;
+    --nen-trang: #f2f2f2;
+}
+
 * {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
+    box-sizing: border-box;
 }
 
 body {
-  font-family: "Times New Roman", Times, serif;
-  background-color: #eef2f6;
-  min-height: 100vh;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  padding: 24px 16px;
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px 12px;
+    background: var(--nen-trang);
+    font-family: "Times New Roman", Times, serif;
 }
 
-.khung-dong-ho {
-  width: 100%;
-  max-width: 680px;
-  background-color: #f1f3f5;
-  border-radius: 16px;
-  padding: 24px;
-  box-shadow: 0 12px 28px rgba(15, 23, 42, 0.12);
-  display: flex;
-  flex-direction: column;
-  gap: 24px;
+.khung-bai {
+    width: 520px;
+    max-width: 100%;
 }
 
-.mat-dong-ho {
-  background-color: #000000;
-  border-radius: 16px;
-  padding: 28px 24px;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 10px;
-  flex-wrap: wrap;
+/* Tiêu đề chỉ dành cho trình đọc màn hình */
+.an-di {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
 }
 
-.mat-dong-ho img {
-  height: 76px;
-  width: auto;
-  display: block;
+/* ===== Mặt đồng hồ nền đen ===== */
+.dong-ho {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 4px;
+    padding: 48px 24px;
+    background: var(--nen-dong-ho);
+    border-radius: 14px;
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.25);
 }
 
-.khung-chao {
-  background-color: #ffffff;
-  border-radius: 16px;
-  padding: 24px 20px;
-  text-align: center;
-  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
+/* Ảnh gốc 16×21px, phóng lên cao 52px; giữ nét điểm ảnh */
+.dong-ho img {
+    height: 52px;
+    width: auto;
+    image-rendering: pixelated;
 }
 
-#loi-chao {
-  color: #C62828;
-  font-size: 3rem;
-  font-weight: 700;
-  line-height: 1.2;
+/* Tách nhóm giờ – phút – giây bằng khoảng trống quanh dấu hai chấm */
+.hai-cham {
+    margin: 0 4px;
 }
 
-@media (max-width: 560px) {
-  .mat-dong-ho img {
-    height: 48px;
-  }
+/* ===== Lời chào ===== */
+.chao {
+    margin: 40px auto 0;
+    width: 85%;
+    padding: 18px 12px;
+    background: #FFFFFF;
+    border-radius: 14px;
+    color: var(--do);
+    font-size: 40px;
+    text-align: center;
+}
 
-  #loi-chao {
-    font-size: 2rem;
-  }
+/* Màn hình hẹp: thu nhỏ chữ số */
+@media (max-width: 480px) {
+    .dong-ho {
+        padding: 32px 12px;
+        gap: 2px;
+    }
+
+    .dong-ho img {
+        height: 34px;
+    }
+
+    .chao {
+        font-size: 28px;
+    }
 }

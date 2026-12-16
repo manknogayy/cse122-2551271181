@@ -1,149 +1,196 @@
+/* ===== Bài 16: Danh sách việc cần làm ===== */
+:root {
+    --tim: #6d28d9;
+    --tim-nhat: #ede9fe;
+    --vien-o: #a78bfa;
+    --nen-xoa: #fde2e2;
+    --chu-xoa: #b91c1c;
+    --chu-phu: #6b7280;
+}
+
 * {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
+    box-sizing: border-box;
 }
 
 body {
-  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
-  background-color: #f4f5f9;
-  color: #1f2937;
-  min-height: 100vh;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  padding: 24px 16px;
+    margin: 0;
+    min-height: 100vh;
+    padding: 40px 12px;
+    background: #f3f4f8;
+    font-family: Arial, Helvetica, sans-serif;
+    color: #111;
 }
 
+.an-di {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+}
+
+/* ===== Thẻ ứng dụng ===== */
 .ung-dung {
-  width: 100%;
-  max-width: 600px;
-  background-color: #ffffff;
-  border-radius: 12px;
-  overflow: hidden;
-  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.1);
+    width: 600px;
+    max-width: 100%;
+    margin: 0 auto;
+    background: #FFFFFF;
+    border-radius: 14px;
+    box-shadow: 0 10px 30px rgba(17, 24, 39, 0.12);
+    overflow: hidden;
 }
 
-header {
-  background-color: #6d28d9;
-  color: #ffffff;
-  padding: 18px 24px;
+.dau-the {
+    padding: 22px 26px;
+    background: var(--tim);
+    color: #FFFFFF;
 }
 
-header h1 {
-  font-size: 1.5rem;
-  font-weight: 700;
-  margin-bottom: 4px;
+.dau-the h1 {
+    margin: 0 0 4px;
+    font-size: 24px;
 }
 
-header p {
-  font-size: 0.9rem;
-  color: rgba(255, 255, 255, 0.9);
+.dau-the p {
+    margin: 0;
+    font-size: 14px;
+    opacity: 0.9;
 }
 
-.thanh-nhap {
-  display: flex;
-  gap: 10px;
-  padding: 18px 24px;
-  border-bottom: 1px solid #ede9fe;
+/* ===== Ô nhập + nút Thêm ===== */
+.form-them {
+    display: flex;
+    gap: 10px;
+    padding: 20px 26px;
+    border-bottom: 1px solid var(--tim-nhat);
 }
 
-.thanh-nhap input {
-  flex: 1;
-  padding: 10px 14px;
-  font-family: inherit;
-  font-size: 0.95rem;
-  color: #1f2937;
-  border: 1px solid #d1d5db;
-  border-radius: 8px;
-  outline: none;
-  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+.form-them input {
+    flex: 1;
+    min-width: 0;
+    padding: 11px 14px;
+    border: 1px solid #ddd6fe;
+    border-radius: 8px;
+    font-size: 15px;
 }
 
-.thanh-nhap input:focus {
-  border-color: #6d28d9;
-  box-shadow: 0 0 0 3px rgba(109, 40, 217, 0.14);
+.form-them input:focus-visible {
+    outline: 2px solid var(--vien-o);
+    border-color: var(--tim);
 }
 
-.nut-them {
-  background-color: #6d28d9;
-  color: #ffffff;
-  border: none;
-  border-radius: 8px;
-  padding: 10px 22px;
-  font-family: inherit;
-  font-size: 0.95rem;
-  font-weight: 600;
-  cursor: pointer;
-  transition: background-color 0.2s ease;
+.form-them button {
+    padding: 0 20px;
+    border: none;
+    border-radius: 8px;
+    background: var(--tim);
+    color: #FFFFFF;
+    font-size: 15px;
+    cursor: pointer;
 }
 
-.nut-them:hover {
-  background-color: #5b21b6;
+.form-them button:hover {
+    background: #5b21b6;
 }
 
+/* ===== Danh sách việc ===== */
 .danh-sach {
-  list-style: none;
-  padding: 6px 24px;
+    list-style: none;
+    margin: 0;
+    padding: 6px 26px;
 }
 
-.danh-sach li {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 13px 0;
-  border-bottom: 1px dashed #ede9fe;
-  cursor: pointer;
+.viec {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 0;
+    border-bottom: 1px dashed var(--tim-nhat);
 }
 
-.o-kiem {
-  width: 20px;
-  height: 20px;
-  border: 1.5px solid #a78bfa;
-  border-radius: 5px;
-  flex-shrink: 0;
-  background-color: #ffffff;
-  transition: background-color 0.15s ease, border-color 0.15s ease;
+/* Ô đánh dấu: checkbox thật, vẽ lại bằng CSS */
+.viec input[type="checkbox"] {
+    appearance: none;
+    flex: none;
+    width: 22px;
+    height: 22px;
+    margin: 0;
+    border: 2px solid var(--vien-o);
+    border-radius: 5px;
+    cursor: pointer;
+    display: grid;
+    place-content: center;
 }
 
-.ten-viec {
-  flex: 1;
-  font-size: 0.96rem;
-  line-height: 1.4;
-  color: #1f2937;
-  user-select: none;
+.viec input[type="checkbox"]:checked {
+    background: var(--tim);
+    border-color: var(--tim);
 }
 
-li.done .o-kiem {
-  background-color: #6d28d9;
-  border-color: #6d28d9;
+.viec input[type="checkbox"]:checked::after {
+    content: "";
+    width: 5px;
+    height: 10px;
+    border: solid #FFFFFF;
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg) translate(-1px, -1px);
 }
 
-li.done .ten-viec {
-  text-decoration: line-through;
-  color: #9ca3af;
+.viec input[type="checkbox"]:focus-visible {
+    outline: 2px solid var(--tim);
+    outline-offset: 2px;
+}
+
+.viec label {
+    flex: 1;
+    font-size: 15px;
+    cursor: pointer;
+    overflow-wrap: anywhere;
+}
+
+/* Việc đã xong: gạch ngang, chữ xám */
+.viec.xong label {
+    color: #9ca3af;
+    text-decoration: line-through;
 }
 
 .nut-xoa {
-  background-color: #fde2e2;
-  color: #b91c1c;
-  border: none;
-  border-radius: 6px;
-  padding: 5px 12px;
-  font-family: inherit;
-  font-size: 0.85rem;
-  font-weight: 600;
-  cursor: pointer;
-  flex-shrink: 0;
-  transition: background-color 0.15s ease;
+    flex: none;
+    padding: 6px 12px;
+    border: none;
+    border-radius: 6px;
+    background: var(--nen-xoa);
+    color: var(--chu-xoa);
+    font-size: 14px;
+    cursor: pointer;
 }
 
-.nut-xoa:hover {
-  background-color: #fecaca;
+.nut-xoa:hover,
+.nut-xoa:focus-visible {
+    background: #fbcaca;
 }
 
-.chan-trang {
-  padding: 14px 24px 20px;
-  font-size: 0.88rem;
-  color: #6b7280;
+.trong {
+    padding: 18px 0;
+    color: var(--chu-phu);
+    text-align: center;
+    font-style: italic;
+}
+
+/* ===== Số việc còn lại ===== */
+.dem-viec {
+    margin: 0;
+    padding: 18px 26px 22px;
+    color: var(--chu-phu);
+    font-size: 14px;
+}
+
+@media (max-width: 420px) {
+    .form-them,
+    .danh-sach,
+    .dem-viec {
+        padding-left: 16px;
+        padding-right: 16px;
+    }
 }

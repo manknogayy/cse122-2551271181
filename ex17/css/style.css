@@ -1,122 +1,127 @@
+/* ===== Bài 17: Kiểm tra biểu mẫu bằng JavaScript ===== */
+:root {
+    --cam: #c2410c;
+    --vien-form: #fed7aa;
+    --loi: #dc2626;
+    --hop-le: #16a34a;
+}
+
 * {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
+    box-sizing: border-box;
 }
 
 body {
-  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
-  background-color: #fff7ed;
-  color: #1f2937;
-  min-height: 100vh;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  padding: 28px 16px;
+    margin: 0;
+    min-height: 100vh;
+    padding: 40px 12px;
+    background: #fdf3ea;
+    font-family: Arial, Helvetica, sans-serif;
+    color: #1f2937;
 }
 
-.the-dk {
-  width: 100%;
-  max-width: 560px;
-  background-color: #ffffff;
-  border: 1px solid #fed7aa;
-  border-radius: 12px;
-  padding: 28px 30px;
-  box-shadow: 0 12px 30px rgba(194, 65, 12, 0.08);
+/* ===== Thẻ form ===== */
+.the-form {
+    width: 620px;
+    max-width: 100%;
+    margin: 0 auto;
+    padding: 32px 30px;
+    background: #FFFFFF;
+    border: 1px solid var(--vien-form);
+    border-radius: 12px;
+    box-shadow: 0 12px 30px rgba(194, 65, 12, 0.08);
 }
 
-.dau-form {
-  margin-bottom: 22px;
+.the-form h1 {
+    margin: 0;
+    color: var(--cam);
+    font-size: 28px;
 }
 
-.dau-form h1 {
-  color: #c2410c;
-  font-size: 1.65rem;
-  font-weight: 700;
-  margin-bottom: 4px;
-}
-
-.dau-form p {
-  font-size: 0.92rem;
-  color: #6b7280;
+.mo-ta {
+    margin: 4px 0 20px;
+    color: #6b7280;
 }
 
 .nhom {
-  margin-bottom: 16px;
+    margin-bottom: 14px;
 }
 
 .nhom label {
-  display: block;
-  font-size: 0.92rem;
-  font-weight: 600;
-  color: #374151;
-  margin-bottom: 6px;
+    display: block;
+    margin-bottom: 6px;
+    font-weight: bold;
+    font-size: 15px;
+    color: #374151;
 }
 
 .nhom input {
-  width: 100%;
-  padding: 11px 14px;
-  font-family: inherit;
-  font-size: 0.95rem;
-  color: #111827;
-  background-color: #ffffff;
-  border: 2px solid #d1d5db;
-  border-radius: 8px;
-  outline: none;
-  transition: border-color 0.2s ease, background-color 0.2s ease;
+    width: 100%;
+    padding: 11px 13px;
+    border: 2px solid #d1d5db;
+    border-radius: 8px;
+    font-size: 16px;
+    transition: border-color 0.2s, background-color 0.2s;
 }
 
-.nhom input:focus {
-  border-color: #c2410c;
+.nhom input:focus-visible {
+    outline: 3px solid var(--vien-form);
+    outline-offset: 1px;
 }
 
+/* Ô sai: viền đỏ, nền hồng nhạt; ô hợp lệ: viền xanh */
 .nhom input.loi {
-  border: 2px solid #dc2626;
-  background-color: #fef2f2;
+    border-color: var(--loi);
+    background: #fef2f2;
 }
 
-.nhom input.ok {
-  border: 2px solid #16a34a;
-  background-color: #ffffff;
+.nhom input.hop-le {
+    border-color: var(--hop-le);
 }
 
-.tb {
-  font-size: 0.85rem;
-  min-height: 20px;
-  margin-top: 5px;
+/* Dòng thông báo dưới mỗi ô */
+.thong-bao {
+    min-height: 1.3em;
+    margin: 6px 0 0;
+    font-size: 14px;
 }
 
-.tb.loi {
-  color: #dc2626;
+.thong-bao.loi {
+    color: var(--loi);
 }
 
-.tb.ok {
-  color: #16a34a;
+.thong-bao.hop-le {
+    color: var(--hop-le);
 }
 
-button[type="submit"] {
-  width: 100%;
-  background-color: #c2410c;
-  color: #ffffff;
-  border: none;
-  border-radius: 8px;
-  padding: 12px 16px;
-  font-family: inherit;
-  font-size: 1rem;
-  font-weight: 600;
-  cursor: pointer;
-  margin-top: 6px;
-  transition: background-color 0.2s ease;
+/* ===== Nút đăng ký ===== */
+.the-form button {
+    width: 100%;
+    margin-top: 8px;
+    padding: 13px;
+    border: none;
+    border-radius: 8px;
+    background: var(--cam);
+    color: #FFFFFF;
+    font-size: 17px;
+    cursor: pointer;
 }
 
-button[type="submit"]:hover {
-  background-color: #9a3412;
+.the-form button:hover,
+.the-form button:focus-visible {
+    background: #9a3412;
 }
 
-.ket-qua-gui {
-  margin-top: 14px;
-  font-size: 0.92rem;
-  font-weight: 600;
-  text-align: center;
-  color: #16a34a;
+.thanh-cong {
+    margin: 16px 0 0;
+    padding: 12px;
+    border-radius: 8px;
+    background: #dcfce7;
+    color: #166534;
+    text-align: center;
+}
+
+@media (max-width: 480px) {
+    .the-form {
+        padding: 22px 16px;
+    }
 }

@@ -1,130 +1,141 @@
+/* ===== Biến màu dùng chung ===== */
+:root {
+    --brand-red: #C8102E;        /* đỏ thương hiệu: header, tiêu đề mục */
+    --brand-pink: #FBE3E8;       /* hồng nhạt: dải phụ */
+    --red-text: var(--brand-red); /* chữ đỏ: dải phụ, tiêu đề mục, footer */
+    --page-bg: #F2F2F2;
+    --card-bg: #FFFFFF;
+    --text: #222222;
+    --text-light: #FFFFFF;
+    --divider: #DDDDDD;          /* vạch chia dọc */
+    --shadow: rgba(0, 0, 0, 0.15);
+}
+
 * {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
+    box-sizing: border-box;
 }
 
 body {
-  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
-  background-color: #f4f4f4;
-  color: #222222;
-  min-height: 100vh;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  padding: 28px 16px;
+    font-family: Arial, Helvetica, sans-serif;
+    background: var(--page-bg);
+    color: var(--text);
+    margin: 0;
+    padding: 32px 16px;
 }
 
-.promo-card {
-  width: 100%;
-  max-width: 900px;
-  background-color: #ffffff;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
-  overflow: hidden;
+.khung-km {
+    max-width: 860px;
+    margin: 0 auto;
+    background: var(--card-bg);
+    box-shadow: 0 12px 30px var(--shadow);
 }
 
-.promo-header {
-  background-color: #C8102E;
-  color: #ffffff;
-  text-align: center;
-  padding: 14px 20px;
+/* Header nhóm tiêu đề chính (h1) và dải phụ */
+header {
+    text-align: center;
 }
 
-.promo-header h1 {
-  font-size: 1.55rem;
-  font-weight: 700;
+header h1 {
+    margin: 0;
+    padding: 14px;
+    font-size: 24px;
+    background: var(--brand-red);
+    color: var(--text-light);
 }
 
 .dai-phu {
-  background-color: #fce4ec;
-  color: #C8102E;
-  text-align: center;
-  font-size: 1.05rem;
-  font-weight: 700;
-  letter-spacing: 0.5px;
-  padding: 10px 16px;
+    margin: 0;
+    background: var(--brand-pink);
+    color: var(--red-text);
+    font-weight: 700;
+    padding: 7px;
+    text-align: center;
+    text-transform: uppercase;
+    font-size: 17px;
 }
 
-.promo-grid {
-  display: grid;
-  grid-template-columns: 1fr 1px 1fr;
-  gap: 24px;
-  padding: 26px 28px 30px;
+.than-km {
+    display: grid;
+    grid-template-columns: 1fr 1px 1fr;
+    gap: 24px;
+    padding: 24px;
 }
 
-.divider {
-  background-color: #e6c6ce;
-  width: 1px;
-  height: 100%;
+.vach-doc {
+    background: var(--divider);
 }
 
-.col-left::after {
-  content: "";
-  display: table;
-  clear: both;
+.cot {
+    display: flow-root;
 }
 
-.product-img {
-  float: right;
-  width: 155px;
-  max-width: 44%;
-  height: auto;
-  margin: 2px 0 12px 16px;
-  border-radius: 4px;
-}
-
-.promo-block {
-  margin-bottom: 18px;
-}
-
-.promo-block:last-child {
-  margin-bottom: 0;
-}
-
-.block-title {
-  color: #C8102E;
-  font-size: 1rem;
-  font-weight: 700;
-  margin-bottom: 8px;
-}
-
-.block-title::before {
-  content: "□ ";
-  font-weight: 700;
-}
-
-.promo-list {
-  padding-left: 20px;
-  font-size: 0.94rem;
-  line-height: 1.65;
-  list-style: disc;
-}
-
-.promo-list li {
-  margin-bottom: 6px;
-}
-
-.promo-list li:last-child {
-  margin-bottom: 0;
-}
-
-@media (max-width: 720px) {
-  .promo-grid {
-    grid-template-columns: 1fr;
-    gap: 18px;
-    padding: 20px;
-  }
-
-  .divider {
-    width: 100%;
-    height: 1px;
-  }
-
-  .product-img {
-    float: none;
-    display: block;
+.anh-sp {
+    float: right;
     width: 180px;
-    max-width: 100%;
-    margin: 0 auto 16px;
-  }
+    height: auto;
+    margin: 0 0 12px 16px;
+}
+
+.tieu-de-muc {
+    color: var(--red-text);
+    font-size: 17px;
+    margin: 0 0 8px;
+}
+
+.tieu-de-muc::before {
+    content: "\25A1";
+    margin-right: 6px;
+    font-size: 14px;
+}
+
+.cot ul {
+    margin: 0 0 18px;
+    padding-left: 22px;
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+/* Bỏ lề dưới của phần tử cuối mỗi cột để khoảng cách quanh vạch chia đều nhau */
+.cot > :last-child {
+    margin-bottom: 0;
+}
+
+/* Khối kết trang: ghi chú chương trình khuyến mãi */
+.chan-km {
+    background: var(--brand-pink);
+    color: var(--red-text);
+    text-align: center;
+    font-size: 14px;
+    padding: 10px 16px;
+}
+
+.chan-km p {
+    margin: 0;
+}
+
+@media (max-width: 600px) {
+    .than-km {
+        grid-template-columns: 1fr;
+    }
+
+    .vach-doc {
+        height: 1px;
+    }
+
+    .anh-sp {
+        width: 130px;
+    }
+}
+
+/* ===== Dark mode: tự bật khi hệ điều hành/trình duyệt để chế độ tối ===== */
+@media (prefers-color-scheme: dark) {
+    :root {
+        --page-bg: #121212;
+        --card-bg: #1E1E1E;
+        --text: #E6E6E6;
+        --brand-pink: #3A1820;       /* hồng trầm cho dải phụ, footer */
+        --red-text: #FF6B81;         /* đỏ sáng cho dễ đọc trên nền tối */
+        --divider: #3A3A3A;
+        --shadow: rgba(0, 0, 0, 0.6);
+    }
 }

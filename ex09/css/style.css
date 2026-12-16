@@ -1,165 +1,218 @@
+/* ===== Biến màu dùng chung ===== */
+:root {
+    --primary: #1565C0;          /* xanh chủ đạo: đầu gradient, chữ avatar */
+    --primary-dark: #0d3f7a;     /* cuối gradient sidebar */
+    --primary-text: var(--primary); /* chữ xanh: tiêu đề mục, liên kết */
+    --page-bg: #EEF1F8;
+    --card-bg: #FFFFFF;          /* nền thẻ CV */
+    --avatar-bg: #FFFFFF;        /* nền avatar tròn */
+    --text: #222222;
+    --text-light: #FFFFFF;       /* chữ trên sidebar */
+    --border: #e3ebf5;           /* gạch dưới tiêu đề mục */
+    --chip-bg: #E3EEFB;          /* nền chip kỹ năng */
+    --chip-text: #1A3A6B;
+    --shadow: rgba(0, 0, 0, 0.12);
+}
+
 * {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
+    box-sizing: border-box;
 }
 
 body {
-  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
-  background-color: #eef2f7;
-  color: #2b3440;
-  min-height: 100vh;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  padding: 28px 16px;
+    font-family: Arial, Helvetica, sans-serif;
+    background: var(--page-bg);
+    color: var(--text);
+    margin: 0;
+    padding: 40px 16px;
 }
 
 .cv-card {
-  width: 100%;
-  max-width: 860px;
-  display: grid;
-  grid-template-columns: 280px 1fr;
-  background-color: #ffffff;
-  border-radius: 12px;
-  overflow: hidden;
-  box-shadow: 0 12px 30px rgba(13, 63, 122, 0.14);
+    max-width: 860px;
+    margin: 0 auto;
+    background: var(--card-bg);
+    border-radius: 12px;
+    overflow: hidden;
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    box-shadow: 0 12px 30px var(--shadow);
 }
 
-.cv-sidebar {
-  background: linear-gradient(180deg, #1565C0 0%, #0d3f7a 100%);
-  color: #ffffff;
-  padding: 36px 24px 32px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
+.sidebar {
+    background: linear-gradient(180deg, var(--primary), var(--primary-dark));
+    color: var(--text-light);
+    padding: 32px 24px;
+    text-align: center;
 }
 
 .avatar {
-  width: 110px;
-  height: 110px;
-  border-radius: 50%;
-  background-color: #ffffff;
-  color: #1565C0;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  font-size: 2.25rem;
-  font-weight: 700;
-  letter-spacing: 1px;
-  margin-bottom: 18px;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.16);
+    width: 110px;
+    height: 110px;
+    margin: 0 auto 18px;
+    border-radius: 50%;
+    background: var(--avatar-bg);
+    color: var(--primary);
+    font-size: 40px;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
 
-.cv-name {
-  font-size: 1.35rem;
-  font-weight: 700;
-  text-align: center;
-  margin-bottom: 4px;
+.sidebar h1 {
+    margin: 0 0 6px;
+    font-size: 22px;
 }
 
-.cv-role {
-  font-size: 0.9rem;
-  color: rgba(255, 255, 255, 0.85);
-  text-align: center;
-  margin-bottom: 24px;
+.job-title {
+    margin: 0 0 24px;
+    font-size: 14px;
+    opacity: 0.9;
 }
 
-.contact-list {
-  list-style: none;
-  width: 100%;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  font-size: 0.88rem;
+/* Khối liên hệ: thẻ address mặc định in nghiêng nên đặt lại font-style */
+.contact {
+    font-style: normal;
+    text-align: left;
+    font-size: 14px;
+    line-height: 2.1;
 }
 
-.contact-list li {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  word-break: break-word;
+.contact ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
 }
 
-.contact-icon {
-  width: 18px;
-  text-align: center;
-  flex-shrink: 0;
-  opacity: 0.9;
+.contact a {
+    color: var(--text-light);
+    text-decoration: none;
 }
 
-.contact-list a {
-  color: #ffffff;
-  text-decoration: none;
+.contact a:hover {
+    text-decoration: underline;
 }
 
-.contact-list a:hover {
-  text-decoration: underline;
+.content {
+    padding: 28px 36px;
 }
 
-.cv-main {
-  padding: 30px 32px;
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
+.content h2 {
+    color: var(--primary-text);
+    font-size: 18px;
+    margin: 0 0 12px;
+    padding-bottom: 6px;
+    border-bottom: 2px solid var(--border);
 }
 
-.section-title {
-  color: #1565C0;
-  font-size: 1.05rem;
-  font-weight: 700;
-  padding-bottom: 6px;
-  margin-bottom: 10px;
-  border-bottom: 1px solid #e4ebf3;
+.content p {
+    margin: 0 0 18px;
+    font-size: 15px;
+    line-height: 1.8;
 }
 
-.section-text {
-  font-size: 0.94rem;
-  line-height: 1.65;
-  color: #333e4d;
+.skills {
+    list-style: none;
+    margin: 0 0 18px;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
 }
 
-.skill-list {
-  list-style: none;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
+.skills li {
+    background: var(--chip-bg);
+    color: var(--chip-text);
+    font-size: 14px;
+    padding: 6px 16px;
+    border-radius: 999px;
 }
 
-.skill-chip {
-  background-color: #e8f1fb;
-  color: #1565C0;
-  font-size: 0.85rem;
-  font-weight: 600;
-  padding: 5px 14px;
-  border-radius: 999px;
+.content a {
+    color: var(--primary-text);
 }
 
-.social-links {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px;
-  font-size: 0.92rem;
-  color: #6b7a8c;
+/* Viền rõ ràng khi di chuyển bằng bàn phím (Tab) */
+.content a:focus-visible {
+    outline: 2px solid var(--primary-text);
+    outline-offset: 2px;
 }
 
-.social-links a {
-  color: #1565C0;
-  text-decoration: underline;
-  font-weight: 500;
+.contact a:focus-visible {
+    outline: 2px solid var(--text-light);
+    outline-offset: 2px;
 }
 
-.social-links a:hover {
-  color: #0d3f7a;
+/* ===== Skip link: chỉ hiện khi được focus bằng bàn phím ===== */
+.skip-link {
+    position: absolute;
+    left: 16px;
+    top: -60px;
+    padding: 8px 14px;
+    background: var(--primary);
+    color: var(--text-light);
+    border-radius: 6px;
+    z-index: 10;
 }
 
-@media (max-width: 720px) {
-  .cv-card {
-    grid-template-columns: 1fr;
-  }
+.skip-link:focus {
+    top: 12px;
+}
 
-  .cv-main {
-    padding: 24px 20px;
-  }
+.content:focus {
+    outline: none;               /* focus từ skip link không cần viền */
+}
+
+@media (max-width: 640px) {
+    .cv-card {
+        grid-template-columns: 1fr;
+    }
+
+    .content {
+        padding: 24px 20px;
+    }
+}
+
+/* ===== Dark mode: tự bật khi hệ điều hành/trình duyệt để chế độ tối ===== */
+@media (prefers-color-scheme: dark) {
+    :root {
+        --page-bg: #0F131A;
+        --card-bg: #182029;          /* thẻ CV tối */
+        --text: #E2E8F0;
+        --primary-text: #7DB3F5;     /* xanh sáng cho tiêu đề mục, liên kết */
+        --border: #2A3644;
+        --chip-bg: #1F3554;          /* chip kỹ năng xanh trầm */
+        --chip-text: #CFE2FA;
+        --shadow: rgba(0, 0, 0, 0.6);
+    }
+}
+
+/* ===== Bản in / xuất PDF ===== */
+@media print {
+    body {
+        background: #FFFFFF;
+        padding: 0;
+    }
+
+    .skip-link {
+        display: none;
+    }
+
+    .cv-card {
+        box-shadow: none;
+        border: 1px solid #cccccc;
+        max-width: none;
+    }
+
+    /* Giữ màu nền sidebar và chip khi in */
+    .sidebar,
+    .skills li {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+
+    .content a::after {
+        content: " (" attr(href) ")";
+        font-size: 12px;
+        color: #555555;
+    }
 }
