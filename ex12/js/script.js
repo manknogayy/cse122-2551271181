@@ -92,3 +92,4 @@ oThang.value = homNay.getMonth() + 1;
 oNam.value = homNay.getFullYear();
 inLich(homNay);
 capNhatLoiChao();
+setInterval(capNhatLoiChao, 60000);

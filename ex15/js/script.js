@@ -209,6 +209,10 @@ document.getElementById("ban-phim").addEventListener("click", function (event) {
 const PHIM = { "+": "+", "-": "−", "*": "×", "x": "×", "/": "÷", "%": "%", ".": ".", ",": "." };
 
 document.addEventListener("keydown", function (event) {
+    // Bỏ qua các phím tắt hệ thống/trình duyệt (Ctrl+C, Ctrl+=, Ctrl+-...)
+    if (event.ctrlKey || event.metaKey || event.altKey) {
+        return;
+    }
     // Enter/Space trên một nút đang được chọn đã tạo sự kiện click, không xử lý lần nữa
     if ((event.key === "Enter" || event.key === " ") && event.target.closest("button")) {
         return;

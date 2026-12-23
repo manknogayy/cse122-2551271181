@@ -51,8 +51,7 @@ ex12/
    git clone https://github.com/manknogayy/cse122-2551271181.git
    ```
 2. Mở thư mục `ex12/`.
-3. Mở `index.html` bằng trình duyệt hoặc dùng extension **Live Server** trong VS Code
-   (hoặc `npm run ex12` ở thư mục gốc).
+3. Mở `index.html` bằng trình duyệt hoặc dùng extension **Live Server** trong VS Code.
 4. Nhập Ngày, Tháng, Năm rồi bấm **In lịch** (hoặc nhấn Enter).
 
 **Demo trực tiếp (GitHub Pages):** https://manknogayy.github.io/cse122-2551271181/ex12/

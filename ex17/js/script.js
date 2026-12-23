@@ -37,6 +37,9 @@ function kiemTraMatKhau() {
     if (oMatKhau.value.length < 6) {
         return "Mật khẩu phải có ít nhất 6 ký tự";
     }
+    if (oMatKhau.value.trim() === "") {
+        return "Mật khẩu không được chỉ gồm khoảng trắng";
+    }
     return "";
 }
 

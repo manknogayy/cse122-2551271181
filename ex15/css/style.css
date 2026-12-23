@@ -123,3 +123,18 @@ body {
 .nut-rong {
     grid-column: span 2;
 }
+
+@media (max-width: 420px) {
+    .may-tinh {
+        padding: 16px;
+    }
+
+    .ket-qua {
+        font-size: 32px;
+    }
+
+    .nut {
+        height: 46px;
+        font-size: 19px;
+    }
+}
