@@ -151,9 +151,7 @@ body {
     filter: blur(3px);
 }
 
-.hu-wave {
-    filter: url("#loc-gon-song");
-}
+/* .hu-wave dùng filter: url("#loc-gon-song") được khai báo trong index.html */
 
 /* Mask: chỉ giữ phần giữa ảnh, mờ dần ra mép */
 .hu-mask {
