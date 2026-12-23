@@ -28,12 +28,12 @@ Tổng hợp bài tập thực hành môn **CSE122 – Lập trình Web** (`ex01
 - [ex22](ex22/) – Chế độ Sáng / Tối
 - [ex23](ex23/) – Thư viện ảnh hiệu ứng Hover
 - [ex24](ex24/) – Bảng giá 3 gói (Pricing)
-- [ex25](ex25/) – Trang du lịch với Navbar & Grid (Bootstrap)
-- [ex26](ex26/) – Form đăng ký với Bootstrap
-- [ex27](ex27/) – Trang sản phẩm với Card, Modal & Accordion
-- [ex28](ex28/) – Carousel & Tabs (Bootstrap)
-- [ex29](ex29/) – Bảng dữ liệu & Phân trang (Bootstrap)
-- [ex30](ex30/) – Bảng điều khiển (Bootstrap)
+- [ex25](ex25/) – Trang du lịch với Navbar & Grid (Bootstrap 6)
+- [ex26](ex26/) – Form đăng ký với Bootstrap 6
+- [ex27](ex27/) – Trang sản phẩm với Card, Dialog & Accordion
+- [ex28](ex28/) – Carousel & Tabs (Bootstrap 6)
+- [ex29](ex29/) – Bảng dữ liệu & Phân trang (Bootstrap 6)
+- [ex30](ex30/) – Bảng điều khiển (Bootstrap 6)
 
 ## Thông tin sinh viên
 
