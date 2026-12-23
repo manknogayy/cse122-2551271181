@@ -1,21 +1,18 @@
-# ex30 – Bảng điều khiển (Bootstrap)
+# ex30 – Bảng điều khiển quản trị Admin Dashboard (Bootstrap 6)
 
 ![Demo](screenshots/demo.png)
 
 ## Description
 
-Bảng điều khiển **CSE.TLU Admin** dựng bằng Bootstrap 5. Bài 30 môn CSE122.
+Bảng điều khiển **CSE.TLU Admin** dựng bằng **Bootstrap 6.0.0-alpha.2**. Bài 30 môn CSE122.
 
-- Sidebar nền `#212529`, chữ trắng, rộng 230px; menu dọc `nav-pills flex-column`, mục đang
-  chọn `#0d6efd`. Điện thoại: sidebar nằm trên cùng, menu xếp ngang.
-- 4 thẻ thống kê `col-md-3` (`card border-0 shadow-sm`): Sinh viên 128, Đã nộp 96, Chưa nộp 32,
-  Điểm TB 7.8 — mỗi thẻ có `progress` đúng tỉ lệ (96/128 = 75%, 32/128 = 25%, 7.8/10 = 78%).
-- Danh sách “Tiến độ theo chương” (`list-group`) với badge màu theo tỉ lệ hoàn thành.
-- Thanh tiến độ có `role="progressbar"` và `aria-valuenow` cho trình đọc màn hình.
+- Bố cục toàn màn hình `.container-fluid.px-0 > .row.g-0.min-vh-100`.
+- Sidebar `aside.sidebar.bg-inverse.fg-white.p-5` rộng `250px`, tiêu đề `CSE.TLU Admin` và menu dọc `ul.nav.flex-column.gap-1.mt-5` (mục `Tổng quan` nổi bật bằng `.active.bg-primary.fg-white.rounded`, các mục khác `.fg-white.fg-opacity-50`).
+- Khu nội dung chính `main.col.p-7`: thanh tiêu đề “Bảng điều khiển học phần Web” + nút `+ Thêm bài tập` (`.btn-solid.theme-primary.btn-sm`), 4 thẻ thống kê `.row.g-5.mb-7 > .md:col-3` (Sinh viên 128, Đã nộp 96, Chưa nộp 32, Điểm TB 7.8) kèm thanh `.progress` (`.progress-bar.theme-*`), và khối “Tiến độ theo chương” dùng `.list-group.list-group-flush` với `.badge.theme-*`.
 
 ## Công nghệ
 
-- Bootstrap 5.3: nav-pills, card, progress, list-group, badge, flex utilities
+- Bootstrap 6.0.0-alpha.2: `bg-inverse`, `fg-white`, `fg-opacity-50`, `md:col-3`, `btn-solid.theme-*`, `progress-bar.theme-*`, `list-group`, `badge.theme-*`
 
 ## Cấu trúc thư mục
 
@@ -34,8 +31,7 @@ ex30/
    git clone https://github.com/manknogayy/cse122-2551271181.git
    ```
 2. Mở thư mục `ex30/`.
-3. Mở `index.html` bằng trình duyệt, dùng extension **Live Server** trong VS Code,
-   hoặc chạy `npm run ex30` ở thư mục gốc.
+3. Mở `index.html` qua máy chủ cục bộ (ví dụ **Live Server** trong VS Code).
 
 **Demo trực tiếp (GitHub Pages):** https://manknogayy.github.io/cse122-2551271181/ex30/
 

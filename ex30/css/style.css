@@ -1,26 +1,20 @@
-/* ===== Bài 30: Bổ sung nhỏ cho Bootstrap ===== */
-
-.nen-noi-dung {
-    background: #e9ecef;
+/* ===== Bài 30: Bổ sung cho Bootstrap 6 ===== */
+:root {
+    --sidebar-width: 250px;
+    --progress-height: 8px;
 }
 
-/* Sidebar rộng 230px từ màn hình md trở lên */
+.sidebar {
+    width: 100%;
+}
+
 @media (min-width: 768px) {
     .sidebar {
-        width: 230px;
+        width: var(--sidebar-width);
+        flex: 0 0 var(--sidebar-width);
     }
 }
 
-.sidebar .nav-link:not(.active):hover,
-.sidebar .nav-link:not(.active):focus-visible {
-    color: #FFFFFF !important;
-    background: rgba(255, 255, 255, 0.08);
-}
-
-/* Điện thoại: menu xếp ngang cho gọn */
-@media (max-width: 767.98px) {
-    .sidebar .nav {
-        flex-direction: row !important;
-        flex-wrap: wrap;
-    }
+.progress {
+    --bs-progress-height: var(--progress-height);
 }
