@@ -42,8 +42,7 @@ ex14/
    git clone https://github.com/manknogayy/cse122-2551271181.git
    ```
 2. Mở thư mục `ex14/`.
-3. Mở `index.html` bằng trình duyệt, dùng extension **Live Server** trong VS Code,
-   hoặc chạy `npm run ex14` ở thư mục gốc.
+3. Mở `index.html` bằng trình duyệt, dùng extension **Live Server** trong VS Code.
 
 **Demo trực tiếp (GitHub Pages):** https://manknogayy.github.io/cse122-2551271181/ex14/
 
