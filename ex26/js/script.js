@@ -1,30 +1,32 @@
-// ===== Bài 26: Kiểm tra hợp lệ theo kiểu Bootstrap =====
-// Trình duyệt kiểm tra các thuộc tính required / pattern / type="email";
-// Bootstrap tô đỏ/xanh các ô khi form có class .was-validated.
+// ===== Bài 26: Kiểm tra và xử lý Form đăng ký CLB (Bootstrap 6) =====
 
-const form = document.getElementById("form-dang-ky");
-const thanhCong = document.getElementById("thanh-cong");
+const form = document.getElementById("frmClb");
+const ketQua = document.getElementById("ketQua");
 
 form.addEventListener("submit", function (event) {
-    event.preventDefault(); // bài tập không có máy chủ nhận dữ liệu
+    event.preventDefault();
 
     if (!form.checkValidity()) {
-        form.classList.add("was-validated");
-        thanhCong.hidden = true;
-        // Đưa con trỏ tới ô sai đầu tiên
-        form.querySelector(":invalid").focus();
+        ketQua.classList.add("d-none");
+        form.reportValidity();
+        const oSai = form.querySelector(":invalid");
+        if (oSai) {
+            oSai.focus();
+        }
         return;
     }
 
-    form.classList.add("was-validated");
-    const hoTen = document.getElementById("ho-ten").value.trim();
+    const hoTen = document.getElementById("hoTen").value.trim();
+    const maSv = document.getElementById("maSv").value.trim();
     const lop = document.getElementById("lop").value;
-    thanhCong.textContent = "Đăng ký thành công! Chào mừng " + hoTen + " (lớp " + lop + ") đến với CLB.";
-    thanhCong.hidden = false;
+    const kyNangChon = form.querySelector('input[name="kn"]:checked');
+    const kyNang = kyNangChon ? kyNangChon.value : "";
+
+    ketQua.textContent = "Đăng ký thành công: " + hoTen + " (" + maSv + " – " + lop + ") | Kỹ năng " + kyNang;
+    ketQua.classList.remove("d-none");
 });
 
-// Bấm "Nhập lại": xoá cả trạng thái tô màu kiểm tra
 form.addEventListener("reset", function () {
-    form.classList.remove("was-validated");
-    thanhCong.hidden = true;
+    ketQua.classList.add("d-none");
+    ketQua.textContent = "";
 });

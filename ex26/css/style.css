@@ -1,18 +1,19 @@
-/* ===== Bài 26: Bổ sung nhỏ cho Bootstrap ===== */
-
-.nen-trang {
-    min-height: 100vh;
-    background: #e9ecef;
+/* ===== Bài 26: Bổ sung cho Bootstrap 6 ===== */
+:root {
+    --club-card-max: 680px;
 }
 
-/* Thẻ form rộng tối đa 760px, căn giữa */
-.the-form {
-    max-width: 760px;
-    border-radius: 0.5rem;
-    overflow: hidden;
+.club-card {
+    max-width: var(--club-card-max);
 }
 
-/* legend mặc định của Bootstrap nổi (float); đưa về dòng riêng */
-fieldset legend {
-    float: none;
+/* Giữ chỉ một mũi tên của Bootstrap 6 trên ô select */
+select.form-control {
+    display: block;
+    -webkit-appearance: none;
+    appearance: none;
+}
+
+select.form-control::picker-icon {
+    display: none;
 }

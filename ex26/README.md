@@ -1,26 +1,20 @@
-# ex26 – Form đăng ký với Bootstrap
+# ex26 – Form đăng ký với Bootstrap 6
 
 ![Demo](screenshots/demo.png)
 
 ## Description
 
-Form đăng ký tham gia **CLB Lập trình Web** dựng bằng Bootstrap 5. Bài 26 môn CSE122.
+Form đăng ký **Câu lạc bộ Lập trình Web** dựng bằng **Bootstrap 6.0.0-alpha.2**. Bài 26 môn CSE122.
 
-- Đặt trong `card` có header nền xanh `bg-success` (`#198754`), chữ trắng, căn giữa.
-- Bố cục `row g-3`, các ô chia `col-md-6` / `col-12`.
-- Các trường: Họ và tên, Mã sinh viên (8–10 chữ số), Email, Số điện thoại (10 số, bắt đầu
-  bằng 0), Trình độ (radio `form-check-inline`: Cơ bản/Khá/Tốt), Chọn lớp (`form-select`),
-  checkbox cam kết.
-- Input dùng `form-control`, có `required` / `pattern` / `type="email"` để trình duyệt kiểm tra.
-- Khi bấm **Đăng ký**: JavaScript gọi `form.checkValidity()`, thêm class `.was-validated` để
-  Bootstrap tô đỏ/xanh và hiện `invalid-feedback`; hợp lệ thì hiện thông báo thành công.
-- Nút “Nhập lại” (`btn-outline-secondary`) xoá dữ liệu và trạng thái kiểm tra; nút “Đăng ký”
-  (`btn-success`). Điện thoại: 2 nút xếp dọc full chiều rộng (`d-grid`).
+- Đặt trong `.card.club-card.shadow-sm.mx-auto` (`max-width: 680px`), header `.bg-success.fg-contrast-success.fw-bold.fs-lg`.
+- Biểu mẫu `#frmClb` dùng `.row.g-5` và thuộc tính `data-bs-validate` (`:user-invalid` khi người dùng đã tương tác), các ô chia `.md:col-6` và `.col-12` với `.form-field`, `.form-label.fw-semibold`, `.form-control`.
+- Gồm: Họ và tên (`#hoTen`), Mã sinh viên (`#maSv`), Email (`#email`), Lớp (`select#lop.form-control`: `66KTMT1`, `66KTMT2`, `66CNTT1`, `66CNTT2`), nhóm radio `input.radio` (“HTML5 / CSS3”, “JavaScript”, “Bootstrap 6”), `textarea.form-control`, checkbox `input.check`, và cặp nút `.btn-solid.theme-secondary` (“Nhập lại”) / `.btn-solid.theme-success` (“Đăng ký”).
+- Khi bấm **Đăng ký**, `js/script.js` chặn gửi mặc định, gọi `checkValidity()`; hợp lệ thì hiện `#ketQua` (`.alert.theme-success`). Khi bấm **Nhập lại**, ẩn thông báo `#ketQua`.
 
 ## Công nghệ
 
-- Bootstrap 5.3: card, form-control, form-select, form-check, validation, btn, d-grid
-- JavaScript: Constraint Validation API (`checkValidity`, `:invalid`), sự kiện `submit/reset`
+- Bootstrap 6.0.0-alpha.2: card, `form-field`, `form-control`, `radio`, `check`, `data-bs-validate`, `btn-solid`, `alert.theme-success`
+- JavaScript: Constraint Validation API (`checkValidity`, `reportValidity`), sự kiện `submit` / `reset`
 
 ## Cấu trúc thư mục
 
@@ -40,8 +34,7 @@ ex26/
    git clone https://github.com/manknogayy/cse122-2551271181.git
    ```
 2. Mở thư mục `ex26/`.
-3. Mở `index.html` bằng trình duyệt, dùng extension **Live Server** trong VS Code,
-   hoặc chạy `npm run ex26` ở thư mục gốc.
+3. Mở `index.html` qua máy chủ cục bộ (ví dụ **Live Server** trong VS Code).
 
 **Demo trực tiếp (GitHub Pages):** https://manknogayy.github.io/cse122-2551271181/ex26/
 
