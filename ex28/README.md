@@ -1,21 +1,19 @@
-# ex28 – Carousel & Tabs (Bootstrap)
+# ex28 – Trình chiếu ảnh Carousel & Tabs (Bootstrap 6)
 
 ![Demo](screenshots/demo.png)
 
 ## Description
 
-Trang **Khám phá điểm đến**: carousel 3 ảnh và 3 tab nội dung, dựng bằng Bootstrap 5. Bài 28
-môn CSE122.
+Trang **Khám phá điểm đến** trình chiếu ảnh kết hợp các tab nội dung dựng bằng **Bootstrap 6.0.0-alpha.2**. Bài 28 môn CSE122.
 
-- Carousel tự chạy (`data-bs-ride="carousel"`, 4 giây/ảnh), có **indicators**, nút prev/next
-  và caption chữ trắng trên nền đen mờ cho dễ đọc.
-- Ảnh slide cao cố định 340px (220px trên điện thoại), `object-fit: cover`.
-- 3 tab `nav-pills`: **Giới thiệu / Lịch trình / Chi phí**; tab đang chọn màu `#0d6efd`;
-  bấm tab đổi nội dung `tab-content` ngay, không tải lại trang.
+- `.container` giới hạn chiều rộng `900px`, tiêu đề `.text-center.fg-primary.fw-bold`.
+- Carousel `#trinh` (`.carousel.carousel-overlay.slide.rounded.overflow-hidden.shadow`) với `data-bs-autoplay="true"`, 3 slide (`1-vinh-ha-long.jpg`, `2-son-doong.jpg`, `3-thac-ban-gioc.jpg`), ảnh cao `360px` (`object-fit: cover`), chú thích dùng các lớp tiện ích `position-absolute bottom-0 start-50 translate-middle-x mb-10 bg-black bg-opacity-50 fg-white`.
+- Cụm điều khiển `.carousel-overlay-controls` gồm nút Trước, `.carousel-indicators` (3 nút), nút Tiếp.
+- Thanh `.nav.nav-pills` căn giữa dùng `data-bs-toggle="tab"` chuyển 3 khung `.tab-pane` (`#t1` Giới thiệu, `#t2` Lịch trình, `#t3` Chi phí) trong `.tab-content.bg-body.border.p-7.mt-5.rounded.shadow-sm`.
 
 ## Công nghệ
 
-- Bootstrap 5.3: carousel, nav-pills, tab-content/tab-pane, utilities
+- Bootstrap 6.0.0-alpha.2: `carousel-overlay`, `carousel-overlay-controls`, `nav-pills`, `tab-content`/`tab-pane`, utilities (`fg-primary`, `bg-black bg-opacity-50`, `px-7`, `py-5`…)
 
 ## Cấu trúc thư mục
 
@@ -24,8 +22,8 @@ ex28/
 ├── README.md
 ├── css/style.css
 ├── images/1-vinh-ha-long.jpg
+├── images/2-son-doong.jpg
 ├── images/3-thac-ban-gioc.jpg
-├── images/6-phong-nha.jpg
 ├── index.html
 └── screenshots/demo.png
 ```
@@ -37,8 +35,7 @@ ex28/
    git clone https://github.com/manknogayy/cse122-2551271181.git
    ```
 2. Mở thư mục `ex28/`.
-3. Mở `index.html` bằng trình duyệt, dùng extension **Live Server** trong VS Code,
-   hoặc chạy `npm run ex28` ở thư mục gốc.
+3. Mở `index.html` qua máy chủ cục bộ (ví dụ **Live Server** trong VS Code).
 
 **Demo trực tiếp (GitHub Pages):** https://manknogayy.github.io/cse122-2551271181/ex28/
 
