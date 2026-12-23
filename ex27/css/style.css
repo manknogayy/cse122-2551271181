@@ -7,9 +7,3 @@
     height: var(--card-img-height);
     object-fit: cover;
 }
-
-@media (max-width: 576px) {
-    :root {
-        --card-img-height: 160px;
-    }
-}
